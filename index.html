@@ -1,148 +1,340 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fron to End Programmer Virgil Ciociu</title>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RECHERCHÉ - Bogdan Sulea</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap');
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap"
-      rel="stylesheet"
-    />
-    
-    <!-- CSS Stylesheets -->
-    <link rel="stylesheet" href="css/looks.css" />
-    <link rel="stylesheet" href="css/style.css" /> <!-- Am adăugat referința aici -->
-    
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
-  </head>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <body>
-    <!-- Welcome Section -->
-    <div class="grid">
-      <div data-full>
-        <h1><span>Virgil</span> <span>Ciociu</span></h1>
-      </div>
+    body {
+      background: #8B6020;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 30px 16px;
+      font-family: 'IM Fell English', Georgia, serif;
+    }
 
-      <div data-full>
-        <h2><span>Front-End</span> <span>Operator</span></h2>
-      </div>
+    .poster {
+      width: 100%;
+      max-width: 600px;
+      background: #F5DFA0;
+      position: relative;
+      box-shadow: 8px 8px 30px rgba(0,0,0,0.5), -2px -2px 10px rgba(0,0,0,0.2);
+    }
 
-      <div data-full>
-        <div class="break-52"></div>
-      </div>
+    .border-outer {
+      position: absolute;
+      inset: 10px;
+      border: 4px solid #7A4E12;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .border-inner {
+      position: absolute;
+      inset: 16px;
+      border: 1.5px solid #7A4E12;
+      pointer-events: none;
+      z-index: 10;
+    }
 
-      <div data-full>
-        <h3><span>About</span> <span>me</span></h3>
-      </div>
+    .corner {
+      position: absolute;
+      font-size: 20px;
+      color: #7A4E12;
+      z-index: 11;
+      line-height: 1;
+    }
+    .corner.tl { top: 20px; left: 22px; }
+    .corner.tr { top: 20px; right: 22px; }
+    .corner.bl { bottom: 20px; left: 22px; }
+    .corner.br { bottom: 20px; right: 22px; }
 
-      <div data-full>
-        <div class="break-16"></div>
-      </div>
+    .inner {
+      padding: 36px 44px 40px;
+    }
 
-      <div data-full>
-        <div class="shadow-box">
-          <p class="description">
-            I am a dedicated Front-End Programmer with a passion for creating websites.You can access all my media accounts here so we can get in contact. Pressint the icons in Let's Connect sections you cand see all my acconts including the GitHub where you can see all my live websites (100 plus).
-          </p>
+    .title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(42px, 12vw, 78px);
+      font-weight: 900;
+      color: #6B1010;
+      text-align: center;
+      letter-spacing: clamp(4px, 1.5vw, 10px);
+      line-height: 1;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.12);
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2.5px solid #7A4E12;
+      margin: 6px 0 3px;
+    }
+    .divider-thin {
+      border: none;
+      border-top: 1px solid #7A4E12;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(13px, 3.5vw, 18px);
+      font-weight: 700;
+      color: #6B1010;
+      text-align: center;
+      letter-spacing: clamp(2px, 1vw, 5px);
+      margin-bottom: 12px;
+    }
+
+    .photo-frame {
+      width: min(260px, 75vw);
+      height: min(300px, 86vw);
+      background: #7A4E12;
+      margin: 0 auto 6px;
+      padding: 6px;
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      background: #D4956A;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(20px, 6vw, 32px);
+      font-weight: 900;
+      color: #6B1010;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 10px 0 2px;
+    }
+
+    .aka {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(15px, 4.5vw, 22px);
+      font-weight: 700;
+      color: #8B1A1A;
+      text-align: center;
+      letter-spacing: 3px;
+      margin-bottom: 3px;
+    }
+
+    .alias {
+      font-size: clamp(11px, 2.8vw, 13px);
+      font-style: italic;
+      color: #7A4E12;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(11px, 2.8vw, 14px);
+      font-weight: 700;
+      color: #5A2A0A;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 12px 0 6px;
+    }
+
+    .charges {
+      list-style: none;
+      text-align: center;
+    }
+
+    .charges li {
+      font-size: clamp(10px, 2.6vw, 12.5px);
+      color: #3A1A05;
+      padding: 2px 0;
+      line-height: 1.6;
+    }
+
+    .charges li::before { content: "✦ "; color: #7A4E12; font-size: 9px; }
+    .charges li::after  { content: " ✦"; color: #7A4E12; font-size: 9px; }
+
+    .reward-box {
+      background: #C8922A;
+      border: 2px solid #7A4E12;
+      border-radius: 4px;
+      padding: 4px;
+      margin: 12px 0;
+    }
+
+    .reward-inner {
+      background: #F5DFA0;
+      border: 1px solid #7A4E12;
+      border-radius: 3px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .reward-amount {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(16px, 4.5vw, 24px);
+      font-weight: 900;
+      color: #6B1010;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .reward-note {
+      font-size: clamp(10px, 2.5vw, 12px);
+      color: #7A4E12;
+      font-style: italic;
+    }
+
+    .warning {
+      font-size: clamp(10px, 2.5vw, 11.5px);
+      color: #5A2A0A;
+      text-align: center;
+      line-height: 1.7;
+      margin: 10px 0 4px;
+    }
+
+    .footer {
+      font-size: clamp(9px, 2.3vw, 11px);
+      color: #7A4E12;
+      text-align: center;
+      line-height: 1.8;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 400px) {
+      .inner { padding: 30px 24px 34px; }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .poster { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="border-outer"></div>
+    <div class="border-inner"></div>
+    <span class="corner tl">✦</span>
+    <span class="corner tr">✦</span>
+    <span class="corner bl">✦</span>
+    <span class="corner br">✦</span>
+
+    <div class="inner">
+
+      <div class="title">RECHERCHÉ</div>
+      <hr class="divider">
+      <hr class="divider-thin">
+      <div class="subtitle">MORT OU VIF</div>
+
+      <div class="photo-frame">
+        <div class="photo-inner" id="photoBox">
+          <img src="image/bocu.jpg" alt="Bogdan Sulea alias Bocu" id="bocuPhoto">
         </div>
       </div>
 
-      <div data-full>
-        <div class="break-16"></div>
+      <div class="name">Bogdan Sulea</div>
+      <div class="aka">ALIAS BOCU FERMECACATU</div>
+      <div class="alias">alias "L'Ami qui Vend Tout"</div>
+
+      <hr class="divider">
+      <hr class="divider-thin">
+
+      <div class="section-title">ACCUSÉ DE:</div>
+      <ul class="charges">
+        <li>Mensonges de classe mondiale</li>
+        <li>Escroqueries de luxe certifiées</li>
+        <li>Vente de 2 cannes à pêche empruntées il y a 40 ans</li>
+        <li>Idioties à un niveau avancé et répété</li>
+        <li>Héros chez lui — disparu quand il faut payer</li>
+        <li>Ingratitude chronique envers ses meilleurs amis</li>
+      </ul>
+
+      <hr class="divider" style="margin-top:12px;">
+      <hr class="divider-thin">
+
+      <div class="section-title">SIGNALEMENT:</div>
+      <ul class="charges">
+        <li>Lunettes dorées &amp; barbe suspecte</li>
+        <li>Sourire de vendeur de tapis</li>
+        <li>Se reconnaît à son air innocent</li>
+        <li>Poches mystérieusement toujours vides</li>
+      </ul>
+
+      <hr class="divider" style="margin-top:12px;">
+      <hr class="divider-thin">
+
+      <div class="section-title">RÉCOMPENSE:</div>
+
+      <div class="reward-box">
+        <div class="reward-inner">
+          <span class="reward-amount">2 CANNES À PÊCHE</span>
+          <span class="reward-note">ou leur équivalent en bières froides bien méritées</span>
+        </div>
       </div>
 
-      <div data-full>
-        <a href="cv_virgil_ciociu.pdf" download>
-          <button class="download-btn">
-            <img src="image/download.png" alt="download icon" />
-            <span>Download My CV</span>
-          </button>
-        </a>
-        
-        
-      </div>
-      <div data-full>
-        <div class="break-52"></div>
+      <hr class="divider">
+      <hr class="divider-thin">
+
+      <div class="warning">
+        ⚠ ATTENTION: Dangereux surtout quand il emprunte quelque chose<br>
+        Ne lui prêtez JAMAIS de matériel de pêche — ni rien d'autre
       </div>
 
-      <div data-full>
-        <button data-style="disc"></button>
+      <div class="footer">
+        Émis par: Le Bureau des Amis Trahis &amp; La Confrérie des Pêcheurs Lésés<br>
+        Anno Domini 2025 — Valable jusqu'à ce qu'il rende les cannes<br>
+        (donc valable pour l'éternité)
       </div>
 
-      <div data-full>
-        <div class="break-52"></div>
-      </div>
     </div>
+  </div>
 
-    <!-- Connect Section -->
-    <div class="grid" id="connect">
-      <div data-full>
-        <div class="break-52"></div>
-      </div>
-
-      <div data-full>
-        <h3><span>Let's</span> <span>connect</span></h3>
-      </div>
-
-      <div data-full>
-        <div class="break-16"></div>
-      </div>
-
-      <div data-row="4" data-column="4">
-        <div
-          class="image-square"
-          style="background-image: url(image/avatar-marian-zburlea.jpg)"
-        ></div>
-      </div>
-
-      <a href="https://github.com/Adrian01C" target="_blank">
-        <div class="social__icon social__icon--purple" style="background-image: url(image/github.png)"></div>
-      </a>
-      
-      <a href="https://www.hostinger.com/uk/tutorials/wp-content/uploads/sites/51/2024/09/Paper-Toilet-homepage.png" target="_blank">
-        <div class="social__icon social__icon--purple" style="background-image: url(image/stack-overflow.png)"></div>
-      </a>
-      
-      <a href="https://x.com/adrian_ciociu" target="_blank">
-        <div class="social__icon social__icon--green" style="background-image: url(image/twitter.png)"></div>
-      </a>
-      
-      <a href="https://www.youtube.com/@adrianciociu9261" target="_blank">
-        <div class="social__icon social__icon--red" style="background-image: url(image/youtube.png)"></div>
-      </a>
-      
-      <a href="https://www.hostinger.com/uk/tutorials/wp-content/uploads/sites/51/2024/09/Paper-Toilet-homepage.png" target="_blank">
-        <div class="social__icon social__icon--orange" style="background-image: url(image/skype.png)"></div>
-      </a>
-      
-      <a href="https://www.linkedin.com/in/virgil-adrian-ciociu-3a6122b4/" target="_blank">
-        <div class="social__icon social__icon--yellow" style="background-image: url(image/linkedin.png)"></div>
-      </a>
-
-      <div data-full>
-        <div class="break-52"></div>
-      </div>
-
-      <div data-full>
-        <button data-style="disc"></button>
-      </div>
-
-      <div data-full>
-        <div class="break-52"></div>
-      </div>
-    </div>
-
-    <footer>
-      <nav class="footer__link--wrapper">
-        <a class="footer__link" href="#">About me</a>
-        <a class="footer__link" href="#connect">Let's connect</a>
-        <a class="footer__link" href="#skills">My skills</a>
-      </nav>
-      <div class="footer__copy">&copy; 2025 - Virgil Ciociu</div>
-    </footer>
-  </body>
+  <script>
+    var img = document.getElementById('bocuPhoto');
+    img.onerror = function() {
+      var box = document.getElementById('photoBox');
+      box.innerHTML = '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">'
+        + '<path d="M30 190 Q20 200 15 240 L185 240 Q180 200 170 190 Q145 200 100 203 Q55 200 30 190Z" fill="#2A2A3A"/>'
+        + '<ellipse cx="100" cy="115" rx="62" ry="70" fill="#FDBF8A"/>'
+        + '<ellipse cx="100" cy="55" rx="62" ry="35" fill="#4A3020"/>'
+        + '<ellipse cx="58" cy="65" rx="18" ry="20" fill="#4A3020"/>'
+        + '<ellipse cx="142" cy="65" rx="18" ry="20" fill="#4A3020"/>'
+        + '<path d="M52 140 Q60 175 100 182 Q140 175 148 140 Q130 155 100 157 Q70 155 52 140Z" fill="#5A3828"/>'
+        + '<ellipse cx="38" cy="115" rx="10" ry="14" fill="#F0A870"/>'
+        + '<ellipse cx="162" cy="115" rx="10" ry="14" fill="#F0A870"/>'
+        + '<ellipse cx="80" cy="108" rx="14" ry="10" fill="#E8E8F0"/>'
+        + '<ellipse cx="120" cy="108" rx="14" ry="10" fill="#E8E8F0"/>'
+        + '<ellipse cx="80" cy="108" rx="9" ry="7" fill="#6BA8D4"/>'
+        + '<ellipse cx="120" cy="108" rx="9" ry="7" fill="#6BA8D4"/>'
+        + '<ellipse cx="81" cy="108" rx="5" ry="5" fill="#1A1A2A"/>'
+        + '<ellipse cx="121" cy="108" rx="5" ry="5" fill="#1A1A2A"/>'
+        + '<path d="M66 96 Q80 90 94 96" fill="none" stroke="#4A3020" stroke-width="2.5" stroke-linecap="round"/>'
+        + '<path d="M106 96 Q120 90 134 96" fill="none" stroke="#4A3020" stroke-width="2.5" stroke-linecap="round"/>'
+        + '<rect x="64" y="100" width="32" height="18" rx="4" fill="none" stroke="#C8942A" stroke-width="2"/>'
+        + '<rect x="104" y="100" width="32" height="18" rx="4" fill="none" stroke="#C8942A" stroke-width="2"/>'
+        + '<line x1="96" y1="109" x2="104" y2="109" stroke="#C8942A" stroke-width="1.5"/>'
+        + '<line x1="40" y1="107" x2="64" y2="107" stroke="#C8942A" stroke-width="1.5"/>'
+        + '<line x1="136" y1="107" x2="160" y2="107" stroke="#C8942A" stroke-width="1.5"/>'
+        + '<ellipse cx="100" cy="128" rx="8" ry="6" fill="#E8A070"/>'
+        + '<path d="M82 148 Q92 140 100 142 Q108 140 118 148" fill="none" stroke="#7A4E12" stroke-width="2"/>'
+        + '</svg>';
+    };
+  </script>
+</body>
 </html>
